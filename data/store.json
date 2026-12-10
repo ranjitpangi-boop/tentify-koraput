@@ -1,0 +1,57 @@
+{
+  "tentInventory": {
+    "tent-2": 10,
+    "tent-3": 4,
+    "tent-4": 3,
+    "tent-5": 2
+  },
+  "foodMenu": [
+    {
+      "id": "menu-1",
+      "name": "Evening Tea & Pakoda",
+      "mealType": "Evening Snacks",
+      "priceNote": "Included in Combo (₹1,099/person)",
+      "available": true
+    },
+    {
+      "id": "menu-2",
+      "name": "Rice, Dal, Chicken Curry / Paneer & Salad",
+      "mealType": "Dinner",
+      "priceNote": "Included in Combo (₹1,099/person)",
+      "available": true
+    },
+    {
+      "id": "menu-3",
+      "name": "Puri Bhaji / Aloo Paratha & Hot Tea",
+      "mealType": "Breakfast",
+      "priceNote": "Included in Combo (₹1,099/person)",
+      "available": true
+    }
+  ],
+  "bookings": [
+    {
+      "id": "8ce063ff-3ffa-468e-a08f-c5145f4ce8b6",
+      "bookingRef": "TK-5083",
+      "campId": "deomali",
+      "campName": "Deomali",
+      "checkIn": "2026-12-11",
+      "checkOut": "2026-12-12",
+      "nights": 1,
+      "bookingMode": "tent",
+      "tierId": "tent-2",
+      "packageLabel": "2 Person Tent",
+      "guests": 2,
+      "addons": [],
+      "total": 1000,
+      "guestName": "uewfg",
+      "guestEmail": "yiu@gmail.com",
+      "guestPhone": "9861332124",
+      "status": "confirmed",
+      "paymentStatus": "pending",
+      "paymentRef": "",
+      "adminRead": false,
+      "emailStatus": "pending",
+      "createdAt": "2026-12-10T14:46:20.721Z"
+    }
+  ]
+}
