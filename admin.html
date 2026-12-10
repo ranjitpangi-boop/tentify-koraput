@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Tentify Koraput</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="js/admin.js" defer></script>
+  <style>
+    .admin-wrap {
+      padding-block: 3rem 5rem;
+    }
+    .admin-login-card {
+      max-width: 420px;
+      margin: 4rem auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+    }
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .admin-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+    }
+    .admin-card h2 {
+      font-size: 1.3rem;
+      color: var(--starlight);
+      margin-bottom: 0.4rem;
+    }
+    .admin-sub {
+      color: var(--sage-muted);
+      font-size: 0.88rem;
+      margin-bottom: 1.25rem;
+    }
+    .inv-row,
+    .menu-edit-row {
+      display: grid;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.75rem;
+      border-radius: var(--radius-sm);
+      background: rgba(13, 31, 24, 0.6);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 0.65rem;
+    }
+    .inv-row {
+      grid-template-columns: 1fr auto 90px;
+    }
+    .menu-edit-row {
+      grid-template-columns: 130px 1fr 1fr auto auto;
+    }
+    .admin-input {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: rgba(13, 31, 24, 0.9);
+      color: var(--off-white);
+      font-size: 0.9rem;
+    }
+    .bookings-table-wrap {
+      overflow-x: auto;
+    }
+    .bookings-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    .bookings-table th,
+    .bookings-table td {
+      text-align: left;
+      padding: 0.75rem 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .bookings-table th {
+      color: var(--starlight);
+      font-weight: 600;
+    }
+    .status-pill {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: capitalize;
+    }
+    .status-confirmed {
+      background: rgba(45, 138, 92, 0.25);
+      color: #7ee2a8;
+    }
+    .status-cancelled {
+      background: rgba(232, 122, 56, 0.2);
+      color: var(--ember-light);
+    }
+    @media (max-width: 960px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-edit-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar scrolled">
+    <div class="container nav-inner">
+      <a href="/" class="nav-brand">
+        <img src="assets/logo.svg" alt="Tentify Koraput logo" width="38" height="38" />
+        <span>Tentify <em>Koraput</em> Admin</span>
+      </a>
+      <div style="display: flex; gap: 0.75rem; align-items: center;">
+        <button type="button" class="btn btn-secondary btn-sm" id="notifBellBtn" style="display: none;">
+          🔔 Alerts (<span id="notifCount">0</span>)
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="enableNotifBtn" style="display: none;">
+          Enable Desktop Alerts
+        </button>
+        <a href="/" class="btn btn-secondary btn-sm">View Website</a>
+        <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn" style="display: none;">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-wrap">
+    <!-- Login View -->
+    <section class="admin-login-card" id="loginSection">
+      <h1 style="font-size: 1.6rem; margin-bottom: 0.4rem;">Admin Sign In</h1>
+      <p class="admin-sub">Manage tent quantities, combo food menu, and bookings.</p>
+      <form id="loginForm" class="booking-form" style="padding: 0; border: none; background: transparent;">
+        <div class="form-group">
+          <label for="adminUsername">Admin Name</label>
+          <input type="text" id="adminUsername" placeholder="Enter admin name" required autocomplete="username" />
+        </div>
+        <div class="form-group">
+          <label for="adminPassword">Admin Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <section id="dashboardSection" style="display: none;">
+      <div class="admin-header">
+        <div>
+          <span class="section-tag">Backend Control</span>
+          <h1 style="font-size: 2rem;">Tentify Koraput Dashboard</h1>
+          <p class="admin-sub" id="adminWelcome" style="margin-bottom: 0;"></p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="refreshAdminBtn">Refresh Data</button>
+      </div>
+
+      <div class="admin-card" id="notifPanel" style="display: none; margin-bottom: 1.5rem; border-color: var(--starlight);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
+          <h2 style="margin-bottom: 0;">New Booking Notifications</h2>
+          <button type="button" class="btn btn-secondary btn-sm" id="markReadBtn">Mark All Read</button>
+        </div>
+        <div id="notifList"></div>
+      </div>
+
+      <div class="admin-grid">
+        <!-- Tent Quantity Manager -->
+        <div class="admin-card">
+          <h2>Tent Inventory Quantities</h2>
+          <p class="admin-sub">Update total stock per tent size. Booked tents are automatically hidden for overlapping dates.</p>
+          <div id="tentInventoryList"></div>
+          <button type="button" class="btn btn-primary" id="saveTentsBtn" style="margin-top: 0.75rem;">
+            Save Tent Quantities
+          </button>
+        </div>
+
+        <!-- Food Menu Manager -->
+        <div class="admin-card">
+          <h2>Combo Food Menu</h2>
+          <p class="admin-sub">Add, edit, or toggle availability of meals shown on the public site.</p>
+          <div id="menuEditorList"></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;">
+            <button type="button" class="btn btn-secondary btn-sm" id="addMenuItemBtn">+ Add Dish</button>
+            <button type="button" class="btn btn-primary btn-sm" id="saveMenuBtn">Save Food Menu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookings List -->
+      <div class="admin-card">
+        <h2>Bookings</h2>
+        <p class="admin-sub">Cancelling a booking immediately frees up that tent in live availability.</p>
+        <div class="bookings-table-wrap">
+          <table class="bookings-table">
+            <thead>
+              <tr>
+                <th>Ref</th>
+                <th>Guest</th>
+                <th>Location</th>
+                <th>Dates</th>
+                <th>Package</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="bookingsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
